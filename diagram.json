@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "author": "SCCS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp32", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds1",
+      "top": -260.33,
+      "left": -159.12,
+      "attrs": { "temperature": "4" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPullup",
+      "top": -110.4,
+      "left": -173.35,
+      "rotate": 90,
+      "attrs": { "value": "4.7k" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -316.5,
+      "left": 455.4,
+      "attrs": { "temperature": "4", "humidity": "60" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 12.8,
+      "left": -354.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "button1",
+      "top": -310,
+      "left": 364.4,
+      "rotate": 270,
+      "attrs": { "color": "blue", "label": "Porte (Ctrl+clic)", "xray": "", "bounce": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -301.2,
+      "left": 282.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rGreen",
+      "top": -168,
+      "left": 268.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -301.2,
+      "left": 195.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRed",
+      "top": -168,
+      "left": 172.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": -314.4, "left": 78.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 269, "left": 355.2, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -80, "left": 560, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    [ "esp32:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp32:RX", "$serialMonitor:TX", "", [] ],
+    [ "ds1:VCC", "esp32:3V3", "red", [ "v240" ] ],
+    [ "ds1:GND", "esp32:GND.1", "black", [ "h-240", "v364.8" ] ],
+    [ "ds1:DQ", "esp32:16", "green", [ "v28.8", "h-211.2", "v316.8" ] ],
+    [ "rPullup:1", "ds1:DQ", "green", [ "v-38.4", "h230.4" ] ],
+    [ "rPullup:2", "esp32:3V3", "red", [ "v133.2" ] ],
+    [ "dht1:SDA", "esp32:15", "green", [ "v57.6", "h0.1", "v278.4" ] ],
+    [ "button1:1.l", "esp32:4", "green", [ "v86.4", "v297.6" ] ],
+    [ "ledGreen:A", "esp32:18", "green", [ "v48", "v307.2" ] ],
+    [ "buzzer1:2", "esp32:23", "green", [ "h9.2", "v230.4" ] ],
+    [ "relay1:VCC", "esp32:5V", "red", [ "h-336", "v-86.4" ] ],
+    [ "relay1:GND", "esp32:GND.1", "black", [ "h-384", "v-211.6" ] ],
+    [ "relay1:IN", "esp32:5", "green", [ "h57.6", "v-48.2", "h-345.6", "v-211.2" ] ],
+    [ "lcd1:VCC", "esp32:5V", "red", [ "h-544.8", "v240.1" ] ],
+    [ "lcd1:SDA", "esp32:21", "green", [ "h-477.6", "v105.8" ] ],
+    [ "lcd1:SCL", "esp32:22", "green", [ "h-487.2", "v67.5" ] ],
+    [ "buzzer1:1", "esp32:GND.3", "black", [ "v0" ] ],
+    [ "dht1:GND", "esp32:GND.3", "black", [ "h403.2", "v288", "h-806.4" ] ],
+    [ "ldr1:VCC", "esp32:3V3", "red", [ "h12.4", "v-86.2" ] ],
+    [ "lcd1:GND", "esp32:GND.3", "black", [ "h-45.6", "v134.4" ] ],
+    [ "dht1:VCC", "esp32:3V3", "red", [ "h-422.55" ] ],
+    [ "button1:2.l", "esp32:GND.3", "black", [ "v-19.2", "h547.4", "v336" ] ],
+    [ "ldr1:AO", "esp32:34", "green", [ "v8.9", "h182.25" ] ],
+    [ "ldr1:GND", "esp32:GND.1", "black", [ "h-57.6", "v95.6" ] ],
+    [ "rGreen:1", "ledGreen:C", "black", [ "h0" ] ],
+    [ "rGreen:2", "esp32:GND.3", "black", [ "h0", "v229.2" ] ],
+    [ "rRed:1", "ledRed:C", "black", [ "h0" ] ],
+    [ "esp32:19", "ledRed:A", "green", [ "h0" ] ],
+    [ "rRed:2", "esp32:GND.3", "black", [ "h0", "v200.4" ] ]
+  ],
+  "dependencies": {}
+}
